@@ -1,6 +1,9 @@
 """Tren de tornillos sin fin 50:1. Cada etapa: tornillo en el eje X local y rueda de 50 dientes encima, eje Z local."""
 from objetos import *
 from objetos import _fin,_mira
+import os as _os,sys as _sys
+_sys.path.insert(0,_os.environ.get('CANAL') or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from mecanico import Mecanico
 FPS=12; RPM=200; R,r=1.0,.24; C=R+r; L=D=1.62; H=.075; PASO=2*m.pi*R/50; SUELO=-1.5
 ACERO='AEB6C6'; LATON='E0A028'; ROJO_F='E5283C'
 def malla(bm,mt,bis=0):
@@ -43,7 +46,7 @@ def soporte(p,mt):
 class Motor:
     """motor eléctrico con el eje hacia +X, que termina en p"""
     def __init__(o,p,suelo=True):
-        x,y,z=p; o.e=vacio((x-1.35,y,z)); az=mat('1F55FF',.35,.5); os_=mat(TINTA,.5,.3); RX=(0,m.pi/2,0)
+        x,y,z=p; o.e=vacio((x-1.35,y,z)); az=mat('0E9F6E',.35,.5); os_=mat(TINTA,.5,.3); RX=(0,m.pi/2,0)
         P=[cil((0,0,0),.56,1.25,az,RX,.06),cil((-.68,0,0),.5,.16,os_,RX,.05),cil((.68,0,0),.42,.14,os_,RX,.04)]
         for i in range(14):
             a=2*m.pi*i/14; P.append(caja((0,.57*m.cos(a),.57*m.sin(a)),(1.05,.10,.05),az,.015,(a,0,0)))
@@ -99,3 +102,7 @@ def en_pantalla(o,x,y,tam=1,k=1,prof=4):
     """coloca un objeto pegado a la pantalla: x,y de 0 a 1 (y=0 arriba); tam = fracción del alto por unidad"""
     c=s.camera; h=prof*24/c.data.lens; M_=c.rotation_euler.to_matrix()
     o.location=Ve(c.location)+M_@Ve(((x-.5)*h*9/16,(.5-y+c.data.shift_y)*h,-prof)); o.rotation_euler=c.rotation_euler; visible(o,k*tam*h)
+
+def frente(o,px,pz=None):
+    """gira al mecánico hacia la cámara (px = giro extra)"""
+    d=s.camera.location-o.e.location; o.e.rotation_euler.y=m.atan2(d.x,d.z)+px

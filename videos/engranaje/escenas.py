@@ -1,17 +1,18 @@
 from maquina import *
 def _t(f): return f/FPS
+INI=((-6.2,4.3,16.5),(-1.75,1.0,.3)); FIN=((17.5,4.2,8.5),(8.0,.8,0)); LUGAR=(-2.95,SUELO,1.75)
 def gancho(n):
-    estudio(); M=Maquina()
+    estudio(); M=Maquina(); Y=Mecanico(LUGAR,.56)
     def g(f):
-        k=suave((f/n-.22)/.62); M.girar(_t(f)); a=2.5*m.sin(m.pi*k)
-        camara(Ve(mezcla((-5.5,4.2,12.5),(17.5,4.2,8.5),k))+Ve((0,a*.6,a*1.6)),mezcla((-1.0,.95,.2),(8.0,.8,0),k),50)
+        u=f/n; k=suave((u-.30)/.55); M.girar(_t(f)); a=2.5*m.sin(m.pi*k); z=.9*max(0,u-.8)/.2
+        camara(Ve(mezcla(INI[0],FIN[0],k))+Ve((-z,a*.6-z*.3,a*1.6-z*.6)),mezcla(INI[1],FIN[1],k),50); Y.pose(f,'senala',True); frente(Y,.10)
     return g
 def roto(n):
-    estudio(); M=Maquina(); e=vacio(); az=mat('FFC61A',.3,.6,met=.6)
-    pega([toro((0,0,0),.60,.05,az,(0,0,0)),entre((.44,-.44,0),(.95,-.95,0),.07,mat('6B3A1E',.4,.5))],e)
+    estudio(); M=Maquina(); Y=Mecanico((8.95,SUELO,2.30),.56); e=vacio((0,0,0),Y.B[1]['mu'])
+    pega([toro((0,1.70,0),.74,.075,mat('FFC61A',.3,.6,met=.6),(0,0,0)),cil((0,.62,0),.10,.75,mat('6B3A1E',.4,.5),X90,.02)],e)
     def g(f):
-        u=f/n; M.girar(_t(f)); p=Ve(mezcla((17.5,3.2,7),(16,2.6,5.6),suave(u))); camara(p,(8.1,.25,0),58)
-        q=Ve(mezcla((8.4,-1.2,2.2),(8.45,-.42,.12),salida((u-.15)/.4))); e.location=q+(p-q).normalized()*1.3; e.rotation_euler=s.camera.rotation_euler
+        u=f/n; M.girar(_t(f)); camara(mezcla((20.5,3.6,9.2),(19,3.2,8),suave(u)),(8.40,.62,.95),52); frente(Y,.05); Y.pose(f,'quieto',True)
+        k=salida((u-.14)/.3); Y.ca.rotation_euler.y+=.45*k; Y.brazo(1,mezcla((.95,1.7,.4),(1.02,2.46,.98),k),'puño',mezcla((.1,-1,.4),(1,.10,.05),k),(0,.1,1),(.3,-1,0))
     return g
 def etapa(n):
     estudio(); M=Maquina(color_final=None); q=[Rotulo(str(i+1),(0,0,0),.40,AZUL if i%2==0 else ROJO) for i in range(12)]
@@ -62,8 +63,9 @@ def doce(n):
         q=random.random()**.6; br=i%2; a=br*m.pi+q*5.2+random.gauss(0,.22); d=.3+q*6.2; o=b.data.objects.new('e',random.choice(base)); s.collection.objects.link(o)
         o.location=(d*m.cos(a)+random.gauss(0,.12),d*m.sin(a)+random.gauss(0,.12),random.gauss(0,.12)); o.scale=(random.uniform(.015,.045),)*3; o.parent=G
     nu=bola((0,0,0),.5,mat('FFC45A',emi=.9),(1,1,.5)); nu.parent=G; t=Rotulo('2 BILLONES DE AÑOS',(0,0,0),.40,'C81E32')
+    Y=Mecanico((9.0,SUELO,2.25),.56)
     def g(f):
-        u=f/n; M.girar(_t(f)); camara(ce+Ve((11-1.6*suave(u),1.8,6.6-.6*u)),ce+Ve((0,.75,0)),52)
+        u=f/n; M.girar(_t(f)); camara(ce+Ve((13.2-1.4*suave(u),2.4,8.6-.6*u)),ce+Ve((.25,.85,.95)),49); frente(Y,.12); Y.pose(f,'quieto' if u<.24 else 'sorpresa')
         G.rotation_euler=s.camera.rotation_euler; G.rotation_euler.rotate_axis('X',-.9); G.rotation_euler.rotate_axis('Z',1.6*u)
         en_pantalla(t.e,.5,.12,.092,rebote((u-.27)*5))
     return g
@@ -90,8 +92,8 @@ def fuerza(n):
         camara((-4+3*suave(u),3,27),(-.7,-.1,.2),53)
     return g
 def cierre(n):
-    estudio(); M=Maquina()
+    estudio(); M=Maquina(); Y=Mecanico(LUGAR,.56)
     def g(f):
-        k=suave(f/n/.9); M.girar(_t(f)-n/FPS); a=2.5*m.sin(m.pi*k)
-        camara(Ve(mezcla((17.5,4.2,8.5),(-5.5,4.2,12.5),k))+Ve((0,a*.6,a*1.6)),mezcla((8.0,.8,0),(-1.0,.95,.2),k),50)
+        u=f/n; k=suave(u/.5); M.girar(_t(f)-n/FPS); a=2.5*m.sin(m.pi*k)
+        camara(Ve(mezcla(FIN[0],INI[0],k))+Ve((0,a*.6,a*1.6)),mezcla(FIN[1],INI[1],k),50); Y.pose(f,'pregunta' if u<.90 else 'senala',True); frente(Y,.10)
     return g
