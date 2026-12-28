@@ -1,0 +1,6 @@
+.voz/
+__pycache__/
+videos/*/cuadros/
+videos/*/prueba/
+videos/*/partes/
+videos/*/voz/
