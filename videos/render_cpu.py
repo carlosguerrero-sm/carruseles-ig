@@ -14,7 +14,7 @@ for i,e in enumerate(V['escenas'],1):
     n=round(e['segundos']*fps);d=os.path.join(P,'prueba' if prueba else 'cuadros',f"{i:02d}-{e['escena']}");os.makedirs(d,exist_ok=True)
     try:
         g=getattr(E,e['escena'])(n);s=bpy.context.scene;s.render.engine='CYCLES';c=s.cycles
-        c.device='CPU';c.samples=12 if prueba else 24;c.use_denoising=True;c.max_bounces=4;s.render.use_persistent_data=True
+        c.device='CPU';c.samples=8;c.use_adaptive_sampling=True;c.adaptive_threshold=.1;c.use_denoising=True;c.max_bounces=3;s.render.use_persistent_data=True
         t=time.time();fs=[int(n*.12),n//2,int(n*.88)] if prueba else range(n)
         for f in fs:
             r=os.path.join(d,f'{f+1:04d}.png')
