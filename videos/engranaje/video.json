@@ -1,6 +1,6 @@
 {
  "titulo": "El engranaje que nunca verás girar",
- "voz": "em_alex",
+ "voz": "mezcla em_alex + am_fenrir",
  "velocidad": 1.0,
  "cuadros": 12,
  "ancho": 720,
@@ -8,72 +8,72 @@
   {
    "escena": "gancho",
    "texto": "Este motor lleva girando desde que empezó el video. Pero su último engranaje parece congelado.",
-   "voz_segundos": 5.504,
-   "segundos": 5.954,
+   "voz_segundos": 6.016,
+   "segundos": 6.549,
    "pausa": 0.45,
    "titulo": "El engranaje que|nunca verás girar"
   },
   {
    "escena": "roto",
    "texto": "¿Está roto? No. En teoría se mueve ahora mismo, pero tan lento que nadie lo verá girar.",
-   "voz_segundos": 4.992,
-   "segundos": 5.442,
+   "voz_segundos": 5.483,
+   "segundos": 5.986,
    "pausa": 0.45
   },
   {
    "escena": "etapa",
    "texto": "El truco está en la cadena: son doce etapas, y cada una gira cincuenta veces más lento que la anterior.",
-   "voz_segundos": 5.995,
-   "segundos": 6.445,
+   "voz_segundos": 6.592,
+   "segundos": 7.09,
    "pausa": 0.45
   },
   {
    "escena": "primeras",
    "texto": "El motor da doscientas vueltas por minuto. La primera rueda tarda quince segundos en dar una. La segunda, doce minutos y medio.",
-   "voz_segundos": 7.723,
-   "segundos": 8.173,
+   "voz_segundos": 8.491,
+   "segundos": 8.99,
    "pausa": 0.45
   },
   {
    "escena": "quinta",
    "texto": "La tercera, más de diez horas. La cuarta, tres semanas. Y la quinta, casi tres años.",
-   "voz_segundos": 5.077,
-   "segundos": 5.527,
+   "voz_segundos": 5.611,
+   "segundos": 6.08,
    "pausa": 0.45
   },
   {
    "escena": "sexta",
    "texto": "La sexta tarda casi ciento cincuenta años. Nadie que esté vivo hoy la vería dar dos vueltas.",
-   "voz_segundos": 5.547,
-   "segundos": 5.997,
+   "voz_segundos": 6.101,
+   "segundos": 6.597,
    "pausa": 0.45
   },
   {
    "escena": "doce",
    "texto": "¿Y la número doce? Más de dos billones de años. Más de cien veces la edad del universo.",
-   "voz_segundos": 4.992,
-   "segundos": 5.442,
+   "voz_segundos": 5.525,
+   "segundos": 5.986,
    "pausa": 0.45
   },
   {
    "escena": "cemento",
    "texto": "Por eso podrías atraparla en cemento, y el motor seguiría girando como si nada.",
-   "voz_segundos": 4.672,
-   "segundos": 5.122,
+   "voz_segundos": 5.12,
+   "segundos": 5.634,
    "pausa": 0.45
   },
   {
    "escena": "fuerza",
    "texto": "Y hay un premio: lo que pierdes en velocidad, lo ganas en fuerza. Así un motor pequeño puede levantar toneladas.",
-   "voz_segundos": 6.635,
-   "segundos": 7.085,
+   "voz_segundos": 7.296,
+   "segundos": 7.794,
    "pausa": 0.45
   },
   {
    "escena": "cierre",
    "texto": "Entonces dime: si una pieza se mueve, pero nadie puede verla moverse… ¿está quieta?",
-   "voz_segundos": 4.715,
-   "segundos": 5.165,
+   "voz_segundos": 5.184,
+   "segundos": 5.682,
    "pausa": 0.45
   }
  ],
